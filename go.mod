@@ -25,7 +25,7 @@ require (
 	github.com/creack/pty v1.1.24
 	github.com/docker/docker v28.5.2+incompatible
 	github.com/elliotchance/orderedmap v1.8.0
-	github.com/expr-lang/expr v1.17.8
+	github.com/expr-lang/expr v1.18.1
 	github.com/fatih/color v1.19.0
 	github.com/fullstorydev/grpcurl v1.9.4
 	github.com/gabriel-vasile/mimetype v1.4.16
