@@ -24,7 +24,7 @@ require (
 	github.com/containerd/console v1.0.5
 	github.com/creack/pty v1.1.24
 	github.com/docker/docker v28.5.2+incompatible
-	github.com/elliotchance/orderedmap v1.8.0
+	github.com/elliotchance/orderedmap v1.9.0
 	github.com/expr-lang/expr v1.17.8
 	github.com/fatih/color v1.19.0
 	github.com/fullstorydev/grpcurl v1.9.4
