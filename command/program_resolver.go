@@ -242,6 +242,9 @@ func (r *ProgramResolver) findOriginalValue(decl *syntax.DeclClause) (string, bo
 
 		// export FOO=bar
 		case *syntax.Lit:
+			if node == decl.Variant {
+				return false
+			}
 			if processingVarName {
 				processingVarName = false
 				return false
