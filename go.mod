@@ -18,9 +18,9 @@ require (
 	github.com/charmbracelet/bubbles v1.0.1
 	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.1
-	github.com/cli/cli/v2 v2.106.0
+	github.com/cli/cli/v2 v2.106.1
 	github.com/cli/go-gh v1.2.1
-	github.com/cli/go-gh/v2 v2.17.0
+	github.com/cli/go-gh/v2 v2.17.1
 	github.com/containerd/console v1.0.5
 	github.com/creack/pty v1.1.24
 	github.com/docker/docker v28.5.2+incompatible
