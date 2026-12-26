@@ -497,6 +497,9 @@ type AssistantServerConfig struct {
 
 // OIDCConfig contains configuration for OIDC authentication
 type OIDCConfig struct {
+	// Static validates client-issued JWTs using pinned public keys.
+	Static *StaticOIDCConfig `json:"static,omitempty" yaml:"static,omitempty"`
+
 	// Google contains Google-specific OIDC configuration
 	Google *GoogleOIDCConfig `json:"google,omitempty" yaml:"google,omitempty"`
 
@@ -509,6 +512,24 @@ type OIDCConfig struct {
 	// ClientExchange if set to true the token exchange will happen on the client and not the server.
 	// The server callback will just be used to load the appropriate page in the SPA.
 	ClientExchange bool `json:"clientExchange" yaml:"clientExchange"`
+}
+
+// StaticOIDCConfig replaces OIDC discovery and login with provisioned public keys.
+type StaticOIDCConfig struct {
+	Issuer                  string          `json:"issuer" yaml:"issuer"`
+	Audience                string          `json:"audience" yaml:"audience"`
+	MaxTokenLifetimeSeconds int             `json:"maxTokenLifetimeSeconds" yaml:"maxTokenLifetimeSeconds"`
+	ClockSkewSeconds        int             `json:"clockSkewSeconds" yaml:"clockSkewSeconds"`
+	Keys                    []StaticOIDCKey `json:"keys" yaml:"keys"`
+}
+
+// StaticOIDCKey binds a public key to an expected JWT subject and a local IAM principal.
+type StaticOIDCKey struct {
+	Kid           string `json:"kid" yaml:"kid"`
+	Algorithm     string `json:"algorithm" yaml:"algorithm"`
+	PublicKeyFile string `json:"publicKeyFile" yaml:"publicKeyFile"`
+	Subject       string `json:"subject" yaml:"subject"`
+	Principal     string `json:"principal" yaml:"principal"`
 }
 
 // GoogleOIDCConfig contains Google-specific OIDC configuration
