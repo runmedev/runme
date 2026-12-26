@@ -69,6 +69,60 @@ application from the agent server, set `assistantServer.staticAssets` to its
 build directory. Static serving is enabled only when that directory contains a
 readable `index.html`.
 
+## Static JWT authentication for unattended clients
+
+Runme Desktop and Runme Web can sign short-lived runner JWTs with a
+provisioned ES256 private key. To verify these tokens locally, configure
+`assistantServer.oidc.static` with the corresponding P-256 public key and
+grant the client only the roles it needs. The runner reads the keys at
+startup and skips OIDC discovery and interactive login. Choose exactly one
+of `static`, `google`, or `generic` when configuring OIDC.
+
+This example connects Desktop and the runner on loopback. Use TLS when
+connecting across a network.
+
+```yaml
+assistantServer:
+  bindAddress: 127.0.0.1
+  port: 9988
+  runnerService: true
+  jupyterService: true
+  parserService: true
+  corsOrigins: ["http://127.0.0.1:43124"]
+  oidc:
+    static:
+      issuer: urn:runme:desktop
+      audience: urn:runme:runner
+      maxTokenLifetimeSeconds: 300
+      clockSkewSeconds: 0
+      keys:
+        - kid: desktop-v1
+          algorithm: ES256
+          publicKeyFile: /etc/runme/desktop.pub.pem
+          subject: desktop
+          principal: notebook-user
+iamPolicy:
+  bindings:
+    - role: role/runner.user
+      members: [{kind: user, name: notebook-user}]
+    - role: role/parser.user
+      members: [{kind: user, name: notebook-user}]
+```
+
+Use `configureRunnerAuth` on the client with the matching `keyId` (`kid`),
+issuer, audience, subject, and private key. Keep the private key on the
+client. Each key ID maps to a fixed subject and IAM principal. The runner
+ignores any email or role claims supplied by the client. The runner and
+Jupyter require `role/runner.user` and the parser requires `role/parser.user`.
+To rotate keys, list both public keys with distinct IDs, restart the runner,
+switch the client, then remove the old key and restart again.
+
+Tokens must include `iat`, `nbf`, and `exp`. The default maximum lifetime is
+300 seconds (configurable from 1 to 3600) and the default clock skew is zero
+(up to 60 seconds). Each HTTP request, Jupyter channels handshake, and runner
+application message must pass authentication. An established Jupyter channel
+can outlive its token. Reconnecting requires a valid token.
+
 ## Deprecated configuration compatibility
 
 The `openai`, `cloudAssistant`, `webApp`, `assistantServer.agentService`, and

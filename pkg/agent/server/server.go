@@ -295,7 +295,7 @@ func (s *Server) registerServices() error {
 	// Register auth routes if OIDC is configured
 	if oidc != nil {
 		if oidc.DoClientExchange() {
-			log.Info("OIDC is configured; callback is handled by the independently hosted client")
+			log.Info("OIDC is configured without server-side login routes")
 		} else {
 			log.Info("OIDC is configured; registering auth routes")
 			if err := RegisterAuthRoutes(oidc, mux); err != nil {

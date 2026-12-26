@@ -85,6 +85,11 @@ func (c *PolicyChecker) Check(principal string, role string) bool {
 
 // GetPrincipal returns the principal from the idToken.
 func (c *PolicyChecker) GetPrincipal(idToken *jwt.Token) (string, error) {
+	if idToken != nil && idToken.Valid {
+		if claims, ok := idToken.Claims.(*staticClaims); ok {
+			return claims.principal, nil
+		}
+	}
 	email, err := extractEmailFromIDToken(idToken)
 	if err != nil {
 		return "", err
